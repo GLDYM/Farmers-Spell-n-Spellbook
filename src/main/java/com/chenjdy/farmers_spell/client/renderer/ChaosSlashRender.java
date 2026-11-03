@@ -45,7 +45,8 @@ public class ChaosSlashRender extends GeoEntityRenderer<ChaosSlashProjectile> {
 
     @Override
     protected void applyRotations(ChaosSlashProjectile animatable, PoseStack poseStack, float ageInTicks,
-                                  float rotationYaw, float partialTick) {
+                                  float rotationYaw, float partialTick, float scale) {
+        // GeckoLib passes a fixed zero for non-living entities, so use the projectile's own rotation.
         float yaw = Mth.lerp(partialTick, animatable.yRotO, animatable.getYRot());
         float pitch = Mth.lerp(partialTick, animatable.xRotO, animatable.getXRot());
         float tiltAngle = switch (animatable.getSlashType()) {

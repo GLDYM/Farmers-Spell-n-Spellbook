@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.7.1
+
+### Fixed
+
+- Chaos Slash renders a wrong texture and direction
+
 ## 1.0.7.0
 
 ### Feature

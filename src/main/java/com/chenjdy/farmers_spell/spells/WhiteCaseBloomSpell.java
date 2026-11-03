@@ -101,8 +101,8 @@ public class WhiteCaseBloomSpell extends AbstractSpell {
 
             ChaosSlashProjectile slash = new ChaosSlashProjectile(level, entity);
             slash.setPos(entity.position().add(0.0D, heightOffset, 0.0D));
-            slash.setYRot(yaw);
-            slash.setXRot(0.0F);
+            // slash.setYRot(yaw);
+            // slash.setXRot(0.0F);
             slash.setSlashType(0);
             slash.shoot(direction);
             slash.setDamage(getSpellPower(spellLevel, entity));
