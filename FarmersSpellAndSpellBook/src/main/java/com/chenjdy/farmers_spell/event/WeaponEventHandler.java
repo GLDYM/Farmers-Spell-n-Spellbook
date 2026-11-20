@@ -22,8 +22,7 @@ public class WeaponEventHandler {
             return;
         }
 
-        if (event.getSource().getEntity() instanceof LivingEntity attacker
-                && attacker.getMainHandItem().getItem() instanceof GospelButterKnife) {
+        if (event.getSource().getEntity() instanceof LivingEntity attacker && attacker.getMainHandItem().getItem() instanceof GospelButterKnife) {
             event.setAmount(event.getAmount() + 2.5f);
         }
     }

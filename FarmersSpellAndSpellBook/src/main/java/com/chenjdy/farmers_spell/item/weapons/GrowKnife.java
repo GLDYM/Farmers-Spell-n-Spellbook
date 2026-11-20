@@ -5,6 +5,7 @@ import com.chenjdy.farmers_spell.init.ModItems;
 import com.chenjdy.farmers_spell.init.ModSpells;
 import io.redspace.ironsspellbooks.api.item.weapons.MagicSwordItem;
 import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
+import io.redspace.ironsspellbooks.item.weapons.ExtendedWeaponTier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -17,9 +18,10 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -29,18 +31,15 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.Map;
-
 public class GrowKnife extends MagicSwordItem {
 
     public static final TagKey<Block> GROW_KNIFE_BLACKLIST = TagKey.create(
             ForgeRegistries.BLOCKS.getRegistryKey(),ResourceLocation.fromNamespaceAndPath(FARMERSSPELL.MODID, "grow_knife_blacklist"));
 
     public GrowKnife() {
-        super(Tiers.IRON, 0.0f, -1.0f,
-                SpellDataRegistryHolder.of(new SpellDataRegistryHolder(ModSpells.GOODBERRY_SPELL, 1)),
-                Map.of(),
-                new Item.Properties().durability(250).rarity(Rarity.COMMON));
+        super(new ExtendedWeaponTier(250, 0.0f, -1.0f, 14, () -> Ingredient.of(Items.IRON_INGOT)),
+                new Item.Properties().durability(250).rarity(Rarity.COMMON),
+                SpellDataRegistryHolder.of(new SpellDataRegistryHolder(ModSpells.GOODBERRY_SPELL, 1)));
     }
 
     @Override

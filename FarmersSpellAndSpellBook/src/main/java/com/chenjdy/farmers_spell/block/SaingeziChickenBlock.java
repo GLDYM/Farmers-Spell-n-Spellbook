@@ -1,9 +1,11 @@
 package com.chenjdy.farmers_spell.block;
 
-import com.chenjdy.farmers_spell.init.ModBlocks;
 import com.chenjdy.farmers_spell.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -36,9 +38,10 @@ public class SaingeziChickenBlock extends Block {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     
     protected static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0);
-    
-    public SaingeziChickenBlock(Properties properties) {
-        super(properties);
+
+    public SaingeziChickenBlock() {
+        super(Properties.copy(Blocks.CAKE)
+                .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(POSITION, 0)
                 .setValue(STAGE, 1)
@@ -94,8 +97,13 @@ public class SaingeziChickenBlock extends Block {
             }
         } else {
             if (!level.isClientSide) {
-                Block.popResource(level, pos, new ItemStack(Items.BOWL));
+                Block.dropResources(state, level, pos, null, player, player.getMainHandItem());
                 destroyStructure(level, pos, state);
+                level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+                if (level instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state),
+                            pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 3, 0.1, 0.1, 0.1, 0.001);
+                }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -162,32 +170,7 @@ public class SaingeziChickenBlock extends Block {
     }
     
     @Override
-    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide() && state.is(this)) {
-            int stage = state.getValue(STAGE);
-            int position = state.getValue(POSITION);
-            BlockPos originPos = getOriginPos(pos, position);
-
-            if (stage == 1) {
-                Block.popResource(level, pos, new ItemStack(ModBlocks.SAINGEZI_CHICKEN.get()));
-            } else {
-                Block.popResource(level, pos, new ItemStack(Items.BOWL));
-            }
-
-            for (int i = 0; i < 4; i++) {
-                BlockPos blockPos = getBlockPos(originPos, i);
-                if (!blockPos.equals(pos) && level.getBlockState(blockPos).is(this)) {
-                    level.removeBlock(blockPos, false);
-                }
-            }
-        }
-        
-        super.playerWillDestroy(level, pos, state, player);
-    }
-    
-    @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState facingState, 
-                                   LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState state, Direction direction, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
         if (direction == Direction.DOWN && !canSurvive(state, level, currentPos)) {
             if (!level.isClientSide()) {
                 int position = state.getValue(POSITION);
@@ -199,7 +182,7 @@ public class SaingeziChickenBlock extends Block {
                     BlockState blockState = level.getBlockState(blockPos);
                     if (blockState.is(this)) {
                         BlockPos belowPos = blockPos.below();
-                        if (level.getBlockState(belowPos).isFaceSturdy(level, belowPos, Direction.UP)) {
+                        if (Block.canSupportRigidBlock(level, belowPos)) {
                             anyBlockHasSupport = true;
                             break;
                         }
@@ -207,8 +190,6 @@ public class SaingeziChickenBlock extends Block {
                 }
                 
                 if (!anyBlockHasSupport) {
-                    int stage = state.getValue(STAGE);
-
                     BlockPos lowestPos = originPos;
                     for (int i = 1; i < 4; i++) {
                         BlockPos blockPos = getBlockPos(originPos, i);
@@ -218,13 +199,8 @@ public class SaingeziChickenBlock extends Block {
                         }
                     }
 
-                    if (level instanceof Level) {
-                        Level levelEx = (Level) level;
-                        if (stage == 1) {
-                            Block.popResource(levelEx, lowestPos, new ItemStack(ModBlocks.SAINGEZI_CHICKEN.get()));
-                        } else {
-                            Block.popResource(levelEx, lowestPos, new ItemStack(Items.BOWL));
-                        }
+                    if (level instanceof Level levelEx) {
+                        Block.dropResources(state, levelEx, lowestPos, null, null, ItemStack.EMPTY);
                     }
 
                     return Blocks.AIR.defaultBlockState();
@@ -236,12 +212,7 @@ public class SaingeziChickenBlock extends Block {
     
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return canSupportRigidBlock(level, pos.below());
-    }
-    
-    protected boolean canSupportRigidBlock(LevelReader level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        return state.isFaceSturdy(level, pos, Direction.UP);
+        return Block.canSupportRigidBlock(level, pos.below());
     }
     
     @Override
@@ -276,18 +247,5 @@ public class SaingeziChickenBlock extends Block {
             case 3: return originPos.east().south();
             default: return originPos;
         }
-    }
-
-    public static int calculatePosition(BlockPos originPos, BlockPos clickedPos) {
-        if (clickedPos.equals(originPos)) {
-            return 0;
-        } else if (clickedPos.equals(originPos.east())) {
-            return 1;
-        } else if (clickedPos.equals(originPos.south())) {
-            return 2;
-        } else if (clickedPos.equals(originPos.east().south())) {
-            return 3;
-        }
-        return 0;
     }
 }

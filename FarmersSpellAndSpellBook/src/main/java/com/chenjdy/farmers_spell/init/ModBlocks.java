@@ -3,7 +3,6 @@ package com.chenjdy.farmers_spell.init;
 import com.chenjdy.farmers_spell.FARMERSSPELL;
 import com.chenjdy.farmers_spell.block.*;
 import com.chenjdy.farmers_spell.item.IcebreakerBreadItem;
-import net.minecraft.world.level.material.PushReaction;
 import vectorwing.farmersdelight.common.item.PlaceableItem;
 import com.chenjdy.farmers_spell.item.SaingeziChickenItem;
 import net.minecraft.world.item.BlockItem;
@@ -16,7 +15,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -28,8 +26,7 @@ import java.util.Collections;
 import java.util.function.Supplier;
 
 public class ModBlocks {
-    public static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, FARMERSSPELL.MODID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, FARMERSSPELL.MODID);
 
     // 橱柜
     public static final RegistryObject<CabinetBlock> WISEWOOD_CABINET = registerBlock("wisewood_cabinet",
@@ -39,27 +36,17 @@ public class ModBlocks {
                     .strength(2.0F, 3.0F)));
     // 炉灶
     public static final RegistryObject<CinderousStoveBlock> CINDEROUS_STOVE = registerBlock("cinderous_stove",
-            () -> new CinderousStoveBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.STONE)
-                    .sound(SoundType.STONE)
-                    .strength(3.0F, 6.0F)
-                    .lightLevel(state -> state.getValue(CinderousStoveBlock.LIT) ? 13 : 0)));
+            CinderousStoveBlock::new);
     // 锅
     public static final RegistryObject<AlchemistPotBlock> ALCHEMIST_POT = registerBlock("alchemist_pot",
-            () -> new AlchemistPotBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.METAL)
-                    .sound(SoundType.METAL)
-                    .strength(3.0F,6.0F)));
+            AlchemistPotBlock::new);
     //紫晶甜菜 
     public static final RegistryObject<AmethystBeetrootBlock> AMETHYST_BEETROOT = BLOCKS.register("amethyst_beetroot", AmethystBeetrootBlock::new);
     // 霜皮蛋丛
     public static final RegistryObject<IceEggBushBlock> ICE_EGG_BUSH = BLOCKS.register("ice_egg_bush", IceEggBushBlock::new);
     // 红丝绒蛋糕
     public static final RegistryObject<RedVelvetCakeBlock> RED_VELVET_CAKE = registerBlockWithPlaceableItem("red_velvet_cake",
-            () -> new RedVelvetCakeBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_RED)
-                    .sound(SoundType.WOOL)     
-                    .strength(0.5F)));
+            RedVelvetCakeBlock::new);
     // 神莓派
     public static final RegistryObject<PieBlock> GOODBERRY_PIE = registerBlockWithPlaceableItem("goodberry_pie",
             () -> new PieBlock(BlockBehaviour.Properties.of()
@@ -69,11 +56,7 @@ public class ModBlocks {
                     ModItems.GOODBERRY_PIE_SLICE));
     // 黄油金苹果派
     public static final RegistryObject<EdenAppleTartBlock> EDEN_APPLE_TART = registerBlockWithPlaceableItem("eden_apple_tart",
-            () -> new EdenAppleTartBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_YELLOW)
-                    .sound(SoundType.WOOL)
-                    .strength(0.5F),
-                    ModItems.EDEN_APPLE_TART_SLICE));
+            () -> new EdenAppleTartBlock(ModItems.EDEN_APPLE_TART_SLICE));
     // 坏苹果
     public static final RegistryObject<Block> BAD_APPLE = BLOCKS.register("bad_apple",
             () -> new Block(BlockBehaviour.Properties.of()
@@ -116,12 +99,7 @@ public class ModBlocks {
                     DRAGONSKIN_ASPIC_SHAPES, DRAGONSKIN_ASPIC_PLATE));
     // 成吉思鸡
     public static final RegistryObject<SaingeziChickenBlock> SAINGEZI_CHICKEN = registerBlockWithCustomItem("saingezi_chicken",
-            () -> new SaingeziChickenBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_YELLOW)
-                    .sound(SoundType.WOOD)
-                    .noOcclusion()
-                    .strength(0.5F)),
-                    SaingeziChickenItem.class);
+            SaingeziChickenBlock::new, SaingeziChickenItem.class);
     // 残焰块
     public static final RegistryObject<Block> EMBER_BLOCK = registerBlock("ember_block",
             () -> new Block(BlockBehaviour.Properties.of()
@@ -185,22 +163,9 @@ public class ModBlocks {
                     .strength(2F,3F)));
     // 破冰面包
     public static final RegistryObject<IcebreakerBreadBlock> ICEBREAKER_BREAD = registerBlockWithCustomItem("icebreaker_bread",
-            () -> new IcebreakerBreadBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.ICE)
-                    .sound(SoundType.WOOL)
-                    .strength(0.5F)
-                    .noOcclusion()),
-                    IcebreakerBreadItem.class);
+            IcebreakerBreadBlock::new, IcebreakerBreadItem.class);
     // fufu
-    public static final RegistryObject<FufuBlock> FUFU = BLOCKS.register("fufu",
-            () -> new FufuBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SNOW)
-                    .strength(0.2F, 0.2F)
-                    .sound(SoundType.POWDER_SNOW)
-                    .noOcclusion()
-                    .isSuffocating((state, level, pos) -> false)
-                    .isViewBlocking((state, level, pos) -> false)
-                    .pushReaction(PushReaction.DESTROY)));
+    public static final RegistryObject<FufuBlock> FUFU = BLOCKS.register("fufu", FufuBlock::new);
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
         RegistryObject<T> toReturn = BLOCKS.register(name, block);
@@ -239,9 +204,5 @@ public class ModBlocks {
                 throw new RuntimeException(e);
             }
         });
-    }
-
-    public static void register(IEventBus eventBus) {
-        BLOCKS.register(eventBus);
     }
 }

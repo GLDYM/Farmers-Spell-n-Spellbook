@@ -78,7 +78,9 @@ public class AmethystBeetrootBlock extends CropBlock {
     };
 
     public AmethystBeetrootBlock() {
-        super(Block.Properties.of().mapColor(MapColor.COLOR_PURPLE).sound(SoundType.AMETHYST).noCollission().instabreak().randomTicks().lightLevel(state -> state.getValue(AGE) >= 3 ? 2 : 0));
+        super(Block.Properties.copy(Blocks.AMETHYST_CLUSTER)
+                .randomTicks()
+                .lightLevel(state -> state.getValue(AGE) >= 3 ? 2 : 0));
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0).setValue(FACING, Direction.UP));
     }
 

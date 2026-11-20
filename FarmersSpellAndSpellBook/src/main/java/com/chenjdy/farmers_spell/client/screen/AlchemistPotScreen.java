@@ -1,4 +1,4 @@
-package com.chenjdy.farmers_spell.client;
+package com.chenjdy.farmers_spell.client.screen;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.ChatFormatting;

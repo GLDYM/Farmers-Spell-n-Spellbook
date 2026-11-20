@@ -2,9 +2,9 @@ package com.chenjdy.farmers_spell.integration.jei;
 
 import com.chenjdy.farmers_spell.FARMERSSPELL;
 import com.chenjdy.farmers_spell.block.entity.container.AlchemistPotMenu;
-import com.chenjdy.farmers_spell.client.AlchemistPotScreen;
+import com.chenjdy.farmers_spell.client.screen.AlchemistPotScreen;
 import com.chenjdy.farmers_spell.init.*;
-import com.chenjdy.farmers_spell.recipe.AlchemistCookingRecipe;
+import com.chenjdy.farmers_spell.crafting.AlchemistCookingRecipe;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
@@ -16,11 +16,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import vectorwing.farmersdelight.integration.jei.FDRecipeTypes;
-
 import java.util.List;
 
 @JeiPlugin
-public class Plugin implements IModPlugin {
+public class ModPlugin implements IModPlugin {
 
     private static final ResourceLocation PLUGIN_ID = ResourceLocation.fromNamespaceAndPath(FARMERSSPELL.MODID, "jei_plugin");
 

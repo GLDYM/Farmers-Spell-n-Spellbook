@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "farmers_spell:icebreaker_bread",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "stage": "1"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "farmers_spell:icebreaker_bread"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

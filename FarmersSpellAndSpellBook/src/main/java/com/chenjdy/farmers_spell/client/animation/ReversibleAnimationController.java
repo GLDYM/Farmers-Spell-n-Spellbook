@@ -4,7 +4,7 @@ import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.core.animation.AnimationController;
 
 /**
- * 支持倒放的动画控制器
+ * 倒放动画控制器
  */
 public class ReversibleAnimationController<T extends GeoAnimatable> extends AnimationController<T> {
 

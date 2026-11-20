@@ -1,16 +1,5 @@
 package com.chenjdy.farmers_spell.client.tooltip;
 
-import static net.minecraft.ChatFormatting.DARK_GRAY;
-import static net.minecraft.ChatFormatting.GRAY;
-import static net.minecraft.ChatFormatting.WHITE;
-
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import javax.annotation.Nullable;
-
 import com.chenjdy.farmers_spell.FARMERSSPELL;
 import com.chenjdy.farmers_spell.init.ModBlocks;
 import com.google.common.collect.ImmutableList;
@@ -27,6 +16,13 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import javax.annotation.Nullable;
 
 @Mod.EventBusSubscriber(modid = FARMERSSPELL.MODID, value = Dist.CLIENT)
 public record ItemDescription(ImmutableList<Component> lines, ImmutableList<Component> linesOnShift) {
@@ -65,9 +61,9 @@ public record ItemDescription(ImmutableList<Component> lines, ImmutableList<Comp
 
     private static MutableComponent holdDescriptionHint(boolean shiftHeld) {
         MutableComponent keyShift = Component.translatable(SHIFT_KEY)
-                .withStyle(shiftHeld ? WHITE : GRAY);
+                .withStyle(shiftHeld ? ChatFormatting.WHITE : ChatFormatting.GRAY);
         return Component.translatable(HOLD_KEY, keyShift)
-                .withStyle(DARK_GRAY);
+                .withStyle(ChatFormatting.DARK_GRAY);
     }
 
     public ImmutableList<Component> getCurrentLines() {

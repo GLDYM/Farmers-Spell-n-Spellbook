@@ -18,7 +18,6 @@ import net.minecraftforge.items.SlotItemHandler;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.entity.container.CookingPotMealSlot;
 import vectorwing.farmersdelight.common.tag.ModTags;
-
 import java.util.Objects;
 
 public class AlchemistPotMenu extends AbstractContainerMenu

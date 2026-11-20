@@ -8,7 +8,6 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraftforge.event.village.WandererTradesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-
 import java.util.List;
 
 @Mod.EventBusSubscriber

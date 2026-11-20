@@ -49,7 +49,7 @@ public class IceEggBushBlock extends CropBlock {
                 .randomTicks()
                 .noCollission()
                 .instabreak()
-                .sound(SoundType.SNOW)
+                .sound(SoundType.GRASS)
                 .pushReaction(PushReaction.DESTROY));
         this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
     }

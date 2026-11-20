@@ -8,24 +8,19 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-
 import java.util.function.Consumer;
 
 public class ModFluids {
 
-    public static final DeferredRegister<FluidType> FLUID_TYPES =
-            DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, FARMERSSPELL.MODID);
-    public static final DeferredRegister<Fluid> FLUIDS =
-            DeferredRegister.create(Registries.FLUID, FARMERSSPELL.MODID);
+    public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, FARMERSSPELL.MODID);
+    public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, FARMERSSPELL.MODID);
 
-    private static final ResourceLocation WATER_STILL_RL =
-            ResourceLocation.fromNamespaceAndPath("minecraft", "block/water_still");
+    private static final ResourceLocation WATER_STILL_RL = ResourceLocation.fromNamespaceAndPath("minecraft", "block/water_still");
 
     public static final RegistryObject<FluidType> ORIGINAL_NECTAR_TYPE = registerType("original_nectar", 0xFFB347);
     public static final RegistryObject<FluidType> AMETHYST_TEQUILA_TYPE = registerType("amethyst_tequila", 0x8E7CC3);
@@ -47,16 +42,9 @@ public class ModFluids {
     }
 
     private static RegistryObject<Fluid> registerVirtual(String name, RegistryObject<FluidType> type) {
-        RegistryObject<Fluid> fluid = RegistryObject.create(
-                ResourceLocation.fromNamespaceAndPath(FARMERSSPELL.MODID, name), ForgeRegistries.FLUIDS);
-        ForgeFlowingFluid.Properties properties = new ForgeFlowingFluid.Properties(type, fluid, fluid)
-                .bucket(() -> Items.BUCKET);
+        RegistryObject<Fluid> fluid = RegistryObject.create(ResourceLocation.fromNamespaceAndPath(FARMERSSPELL.MODID, name), ForgeRegistries.FLUIDS);
+        ForgeFlowingFluid.Properties properties = new ForgeFlowingFluid.Properties(type, fluid, fluid).bucket(() -> Items.BUCKET);
         FLUIDS.register(name, () -> new NoopFluid(properties));
         return fluid;
-    }
-
-    public static void register(IEventBus eventBus) {
-        FLUID_TYPES.register(eventBus);
-        FLUIDS.register(eventBus);
     }
 }

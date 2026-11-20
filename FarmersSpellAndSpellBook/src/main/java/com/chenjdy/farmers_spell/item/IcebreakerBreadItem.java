@@ -51,8 +51,8 @@ public class IcebreakerBreadItem extends BlockItem {
                         .setValue(IcebreakerBreadBlock.POSITION, 1)
                         .setValue(IcebreakerBreadBlock.STAGE, 1)
                         .setValue(IcebreakerBreadBlock.FACING, facing);
-                level.setBlock(block1Pos, state1, 3);
-                level.setBlock(block2Pos, state2, 3);
+                level.setBlock(block1Pos, state1, Block.UPDATE_ALL);
+                level.setBlock(block2Pos, state2, Block.UPDATE_ALL);
                 return true;
             }
         }
@@ -61,14 +61,7 @@ public class IcebreakerBreadItem extends BlockItem {
     }
 
     private boolean canPlaceAt(Level level, BlockPos pos) {
-        if (!level.isEmptyBlock(pos)) {
-            return false;
-        }
-        return canSupportRigidBlock(level, pos.below());
-    }
-
-    private boolean canSupportRigidBlock(Level level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        return state.isFaceSturdy(level, pos, Direction.UP);
+        return level.getBlockState(pos).canBeReplaced()
+                && Block.canSupportRigidBlock(level, pos.below());
     }
 }

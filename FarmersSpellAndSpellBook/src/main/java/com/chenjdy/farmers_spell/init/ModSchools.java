@@ -14,7 +14,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
@@ -26,9 +25,7 @@ public class ModSchools {
 
     public static final TagKey<Item> GLUTTONY_FOCUS = ItemTags.create(ResourceLocation.fromNamespaceAndPath(FARMERSSPELL.MODID, "gluttony_focus"));
 
-    public static final ResourceKey<DamageType> GLUTTONY_MAGIC = ResourceKey.create(
-            Registries.DAMAGE_TYPE,
-            ResourceLocation.fromNamespaceAndPath(FARMERSSPELL.MODID, "gluttony_magic")
+    public static final ResourceKey<DamageType> GLUTTONY_MAGIC = ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(FARMERSSPELL.MODID, "gluttony_magic")
     );
 
     @SuppressWarnings("removal")
@@ -41,8 +38,4 @@ public class ModSchools {
             LazyOptional.of(() -> SoundEvents.GENERIC_EAT),
             GLUTTONY_MAGIC
     ));
-
-    public static void register(IEventBus eventBus) {
-        SCHOOLS.register(eventBus);
-    }
 }

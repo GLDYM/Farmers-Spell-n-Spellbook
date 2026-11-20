@@ -2,7 +2,7 @@ package com.chenjdy.farmers_spell.integration.jei;
 
 import com.chenjdy.farmers_spell.FARMERSSPELL;
 import com.chenjdy.farmers_spell.init.ModBlocks;
-import com.chenjdy.farmers_spell.recipe.AlchemistCookingRecipe;
+import com.chenjdy.farmers_spell.crafting.AlchemistCookingRecipe;
 import io.redspace.ironsspellbooks.api.registry.*;
 import io.redspace.ironsspellbooks.api.spells.*;
 import mezz.jei.api.constants.VanillaTypes;

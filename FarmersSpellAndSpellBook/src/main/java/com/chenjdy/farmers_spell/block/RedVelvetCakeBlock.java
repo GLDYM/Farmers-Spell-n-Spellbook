@@ -66,8 +66,8 @@ public class RedVelvetCakeBlock extends Block implements EntityBlock {
         return result;
     }
 
-    public RedVelvetCakeBlock(Properties properties) {
-        super(properties);
+    public RedVelvetCakeBlock() {
+        super(Properties.copy(Blocks.CAKE));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(BITES, 0));
     }
 

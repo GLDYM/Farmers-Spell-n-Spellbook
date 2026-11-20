@@ -69,8 +69,7 @@ public class TooltipHelper {
             MutableComponent currentComponent = lineStart.plainCopy();
             String[] split = string.split("_", -1);
             for (String part : split) {
-                currentComponent.append(Component.literal(part)
-                        .withStyle(currentlyHighlighted ? highlightStyle : primaryStyle));
+                currentComponent.append(Component.literal(part).withStyle(currentlyHighlighted ? highlightStyle : primaryStyle));
                 currentlyHighlighted = !currentlyHighlighted;
             }
 
@@ -80,5 +79,4 @@ public class TooltipHelper {
 
         return formattedLines;
     }
-
 }

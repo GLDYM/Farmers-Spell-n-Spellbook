@@ -1,4 +1,4 @@
-package com.chenjdy.farmers_spell.recipe;
+package com.chenjdy.farmers_spell.crafting;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
@@ -14,7 +14,6 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraftforge.registries.ForgeRegistries;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
-
 import javax.annotation.Nullable;
 
 public class AlchemistCookingRecipe extends CookingPotRecipe {
@@ -22,9 +21,7 @@ public class AlchemistCookingRecipe extends CookingPotRecipe {
     @Nullable
     private final ResourceLocation requiredSchool;
 
-    public AlchemistCookingRecipe(ResourceLocation id, String group, NonNullList<Ingredient> inputItems,
-                                    ItemStack output, ItemStack container, float experience, int cookTime,
-                                    @Nullable ResourceLocation requiredSchool) {
+    public AlchemistCookingRecipe(ResourceLocation id, String group, NonNullList<Ingredient> inputItems, ItemStack output, ItemStack container, float experience, int cookTime, @Nullable ResourceLocation requiredSchool) {
         super(id, group, null, inputItems, output, container, experience, cookTime);
         this.requiredSchool = requiredSchool;
     }

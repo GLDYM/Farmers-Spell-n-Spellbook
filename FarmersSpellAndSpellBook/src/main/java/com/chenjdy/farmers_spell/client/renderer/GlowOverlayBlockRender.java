@@ -11,9 +11,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import com.chenjdy.farmers_spell.client.renderer.layer.FullbrightGlowingGeoLayer;
 import software.bernie.geckolib.renderer.GeoBlockRenderer;
 
-public class GlowOverlayBlockRenderer extends GeoBlockRenderer<GlowOverlayBlockEntity> {
+public class GlowOverlayBlockRender extends GeoBlockRenderer<GlowOverlayBlockEntity> {
 
-    public GlowOverlayBlockRenderer(BlockEntityType<? extends GlowOverlayBlockEntity> blockEntityType) {
+    public GlowOverlayBlockRender(BlockEntityType<? extends GlowOverlayBlockEntity> blockEntityType) {
         super(new GlowOverlayGeoModel(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(blockEntityType)));
         addRenderLayer(new FullbrightGlowingGeoLayer<>(this));
     }

@@ -6,19 +6,20 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import vectorwing.farmersdelight.common.block.PieBlock;
-import java.util.function.Supplier;
 
+import java.util.function.Supplier;
 import javax.annotation.Nullable;
 
 public class EdenAppleTartBlock extends PieBlock implements EntityBlock {
 
-    public EdenAppleTartBlock(Properties properties, Supplier<Item> pieSlice) {
-        super(properties, pieSlice);
+    public EdenAppleTartBlock(Supplier<Item> pieSlice) {
+        super(Properties.copy(Blocks.CAKE), pieSlice);
     }
 
     @Nullable

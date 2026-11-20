@@ -1,14 +1,17 @@
 package com.chenjdy.farmers_spell.block.entity;
 
-import com.chenjdy.farmers_spell.block.entity.container.AlchemistPotMenu;
+import com.chenjdy.farmers_spell.block.entity.container.*;
 import com.chenjdy.farmers_spell.entity.FoodgeistSpawnHelper;
 import com.chenjdy.farmers_spell.init.*;
 import com.google.common.collect.Lists;
-import com.chenjdy.farmers_spell.recipe.AlchemistCookingRecipe;
+import com.chenjdy.farmers_spell.crafting.AlchemistCookingRecipe;
 import io.redspace.ironsspellbooks.api.item.IScroll;
+import io.redspace.ironsspellbooks.api.spells.IPresetSpellContainer;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
+import io.redspace.ironsspellbooks.api.spells.ISpellContainerMutable;
 import io.redspace.ironsspellbooks.api.spells.SchoolType;
 import io.redspace.ironsspellbooks.api.spells.SpellData;
+import io.redspace.ironsspellbooks.api.spells.SpellSlot;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -52,12 +55,12 @@ import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 import vectorwing.farmersdelight.common.mixin.accessor.RecipeManagerAccessor;
 import vectorwing.farmersdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import static java.util.Map.entry;
 import static vectorwing.farmersdelight.common.registry.ModRecipeTypes.COOKING;
 
 public class AlchemistPotBlockEntity extends SyncedBlockEntity implements MenuProvider, HeatableBlockEntity, Nameable, RecipeHolder, Clearable
@@ -69,21 +72,21 @@ public class AlchemistPotBlockEntity extends SyncedBlockEntity implements MenuPr
     public static final int INVENTORY_SIZE = SCROLL_SLOT + 1;
 
     public static final Map<Item, Item> INGREDIENT_REMAINDER_OVERRIDES = Map.ofEntries(
-            entry(Items.POWDER_SNOW_BUCKET, Items.BUCKET),
-            entry(Items.AXOLOTL_BUCKET, Items.BUCKET),
-            entry(Items.COD_BUCKET, Items.BUCKET),
-            entry(Items.PUFFERFISH_BUCKET, Items.BUCKET),
-            entry(Items.SALMON_BUCKET, Items.BUCKET),
-            entry(Items.TROPICAL_FISH_BUCKET, Items.BUCKET),
-            entry(Items.SUSPICIOUS_STEW, Items.BOWL),
-            entry(Items.MUSHROOM_STEW, Items.BOWL),
-            entry(Items.RABBIT_STEW, Items.BOWL),
-            entry(Items.BEETROOT_SOUP, Items.BOWL),
-            entry(Items.POTION, Items.GLASS_BOTTLE),
-            entry(Items.SPLASH_POTION, Items.GLASS_BOTTLE),
-            entry(Items.LINGERING_POTION, Items.GLASS_BOTTLE),
-            entry(Items.EXPERIENCE_BOTTLE, Items.GLASS_BOTTLE),
-            entry(ModItems.ORIGINAL_NECTAR.get(), Items.GLASS_BOTTLE)
+            Map.entry(Items.POWDER_SNOW_BUCKET, Items.BUCKET),
+            Map.entry(Items.AXOLOTL_BUCKET, Items.BUCKET),
+            Map.entry(Items.COD_BUCKET, Items.BUCKET),
+            Map.entry(Items.PUFFERFISH_BUCKET, Items.BUCKET),
+            Map.entry(Items.SALMON_BUCKET, Items.BUCKET),
+            Map.entry(Items.TROPICAL_FISH_BUCKET, Items.BUCKET),
+            Map.entry(Items.SUSPICIOUS_STEW, Items.BOWL),
+            Map.entry(Items.MUSHROOM_STEW, Items.BOWL),
+            Map.entry(Items.RABBIT_STEW, Items.BOWL),
+            Map.entry(Items.BEETROOT_SOUP, Items.BOWL),
+            Map.entry(Items.POTION, Items.GLASS_BOTTLE),
+            Map.entry(Items.SPLASH_POTION, Items.GLASS_BOTTLE),
+            Map.entry(Items.LINGERING_POTION, Items.GLASS_BOTTLE),
+            Map.entry(Items.EXPERIENCE_BOTTLE, Items.GLASS_BOTTLE),
+            Map.entry(ModItems.ORIGINAL_NECTAR.get(), Items.GLASS_BOTTLE)
     );
 
     private final ItemStackHandler inventory;
@@ -106,8 +109,8 @@ public class AlchemistPotBlockEntity extends SyncedBlockEntity implements MenuPr
         super(ModBlockEntities.ALCHEMIST_POT.get(), pos, state);
         this.inventory = createInventoryHandler();
         this.scrollHandler = createScrollHandler();
-        this.inputHandler = LazyOptional.of(() -> this.inventory);
-        this.outputHandler = LazyOptional.of(() -> this.inventory);
+        this.inputHandler = LazyOptional.of(() -> new AlchemistPotItemHandler(inventory, scrollHandler, Direction.UP));
+        this.outputHandler = LazyOptional.of(() -> new AlchemistPotItemHandler(inventory, scrollHandler, Direction.DOWN));
         this.mealContainerStack = ItemStack.EMPTY;
         this.cookingPotData = createIntArray();
         this.usedRecipeTracker = new HashMap<>();
@@ -562,8 +565,10 @@ public class AlchemistPotBlockEntity extends SyncedBlockEntity implements MenuPr
             int smallerStackCount = Math.min(mealStack.getCount(), containerInputStack.getCount());
             int mealCount = Math.min(smallerStackCount, mealStack.getMaxStackSize() - outputStack.getCount());
             if (outputStack.isEmpty()) {
+                ItemStack servedStack = mealStack.split(mealCount);
+                inheritSpells(containerInputStack, servedStack);
                 containerInputStack.shrink(mealCount);
-                inventory.setStackInSlot(OUTPUT_SLOT, mealStack.split(mealCount));
+                inventory.setStackInSlot(OUTPUT_SLOT, servedStack);
             } else if (ItemStack.isSameItemSameTags(outputStack, mealStack)) {
                 mealStack.shrink(mealCount);
                 containerInputStack.shrink(mealCount);
@@ -574,11 +579,41 @@ public class AlchemistPotBlockEntity extends SyncedBlockEntity implements MenuPr
 
     public ItemStack useHeldItemOnMeal(ItemStack container) {
         if (isContainerValid(container) && !getMeal().isEmpty()) {
+            ItemStack servedStack = getMeal().split(1);
+            inheritSpells(container, servedStack);
             container.shrink(1);
             inventoryChanged();
-            return getMeal().split(1);
+            return servedStack;
         }
         return ItemStack.EMPTY;
+    }
+
+    private static void inheritSpells(ItemStack sourceBook, ItemStack resultStack) {
+        if (sourceBook.isEmpty() || resultStack.isEmpty()) return;
+        if (!ISpellContainer.isSpellContainer(sourceBook)) return;
+
+        ISpellContainer sourceContainer = ISpellContainer.get(sourceBook);
+        if (sourceContainer == null || sourceContainer.isEmpty()) return;
+
+        if (!ISpellContainer.isSpellContainer(resultStack)
+                && resultStack.getItem() instanceof IPresetSpellContainer preset) {
+            preset.initializeSpellContainer(resultStack);
+        }
+        ISpellContainer targetContainer = ISpellContainer.get(resultStack);
+        if (targetContainer == null) return;
+
+        ISpellContainerMutable mutable = targetContainer.mutableCopy();
+        int maxSpells = targetContainer.getMaxSpellCount();
+        SpellSlot[] targetSlots = mutable.getAllSpells();
+        for (SpellSlot slot : sourceContainer.getActiveSpells()) {
+            int index = slot.index();
+            if (index < 0 || index >= maxSpells || targetSlots[index] != null) {
+                index = mutable.getNextAvailableIndex();
+            }
+            if (index < 0 || index >= maxSpells) break;
+            mutable.addSpellAtIndex(slot.getSpell(), slot.getLevel(), index, slot.isLocked());
+        }
+        ISpellContainer.set(resultStack, mutable.toImmutable());
     }
 
     private boolean doesMealHaveContainer(ItemStack meal) {

@@ -119,7 +119,6 @@
   "item.farmers_spell.foodgeist_ring": "食灵戒指",
   "item.farmers_spell.foodgeist_ring.tooltip": "§d§d进食速度提高1倍\n当拥有滋养、舒适效果时：最大魔力+75，移动速度、攻击速度、挖掘速度+10%\n当拥有澄净效果时：法术冷却时间、吟唱时间-10%",
   "item.farmers_spell.wheat_book": "书面",
-  "item.farmers_spell.wheat_book.tooltip":"因为熟入法冲突，烹饪前请取出其中的卷轴",
   "item.farmers_spell.tiramisu": "提拉米书",
   "item.farmers_spell.lasagnowledge": "知识千层意面",
 

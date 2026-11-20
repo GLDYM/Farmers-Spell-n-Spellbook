@@ -6,7 +6,6 @@ import net.minecraft.Util;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
-
 import java.util.function.Function;
 
 public abstract class ChaosSlashRenderType extends RenderType {

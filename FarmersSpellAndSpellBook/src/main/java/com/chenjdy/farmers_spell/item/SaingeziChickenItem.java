@@ -67,25 +67,22 @@ public class SaingeziChickenItem extends BlockItem {
         
         for (int optionIndex : priorityOrder) {
             BlockPos[] positions = options[optionIndex];
-            int positionValue = optionIndex;
 
             boolean allValid = true;
-            for (int i = 0; i < 4; i++) {
-                if (!canPlaceAt(level, positions[i])) {
+            for (BlockPos pos : positions) {
+                if (!canPlaceAt(level, pos)) {
                     allValid = false;
                     break;
                 }
             }
-            
+
             if (allValid) {
-                SaingeziChickenBlock block = (SaingeziChickenBlock) this.getBlock();
-                
                 for (int i = 0; i < 4; i++) {
                     BlockState blockState = state
                         .setValue(SaingeziChickenBlock.POSITION, i)
                         .setValue(SaingeziChickenBlock.STAGE, 1)
                         .setValue(SaingeziChickenBlock.FACING, facing);
-                    level.setBlock(positions[i], blockState, 3);
+                    level.setBlock(positions[i], blockState, Block.UPDATE_ALL);
                 }
                 return true;
             }
@@ -97,9 +94,9 @@ public class SaingeziChickenItem extends BlockItem {
     private int[] getPriorityOrder(Direction facing) {
         switch (facing) {
             case NORTH:
-                return new int[]{2, 3, 1, 0};
+                return new int[]{0, 1, 3, 2};
             case SOUTH:
-                return new int[]{1, 0, 3, 2};
+                return new int[]{2, 3, 1, 0};
             case EAST:
                 return new int[]{1, 3, 0, 2};
             case WEST:
@@ -110,15 +107,7 @@ public class SaingeziChickenItem extends BlockItem {
     }
     
     private boolean canPlaceAt(Level level, BlockPos pos) {
-        if (!level.isEmptyBlock(pos)) {
-            return false;
-        }
-
-        return canSupportRigidBlock(level, pos.below());
-    }
-    
-    private boolean canSupportRigidBlock(Level level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        return state.isFaceSturdy(level, pos, Direction.UP);
+        return level.getBlockState(pos).canBeReplaced()
+                && Block.canSupportRigidBlock(level, pos.below());
     }
 }

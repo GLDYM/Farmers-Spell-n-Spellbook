@@ -1,16 +1,9 @@
 package com.chenjdy.farmers_spell.init;
 
 import com.chenjdy.farmers_spell.FARMERSSPELL;
-import com.chenjdy.farmers_spell.spells.BadAppleSpell;
-import com.chenjdy.farmers_spell.spells.ChaosSlashSpell;
-import com.chenjdy.farmers_spell.spells.GoodberrySpell;
-import com.chenjdy.farmers_spell.spells.PhantomLootSpell;
-import com.chenjdy.farmers_spell.spells.PreserveCircleSpell;
-import com.chenjdy.farmers_spell.spells.SealCoatSpell;
-import com.chenjdy.farmers_spell.spells.WhiteCaseBloomSpell;
+import com.chenjdy.farmers_spell.spells.*;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
@@ -27,8 +20,4 @@ public class ModSpells {
     public static final RegistryObject<AbstractSpell> PRESERVE_CIRCLE_SPELL = SPELLS.register("preserve_circle", PreserveCircleSpell::new);
     public static final RegistryObject<AbstractSpell> WHITE_CASE_BLOOM_SPELL = SPELLS.register("white_case_bloom", WhiteCaseBloomSpell::new);
     //public static final RegistryObject<AbstractSpell> PAN_SPELL = SPELLS.register("pan", PanSpell::new);
-
-    public static void register(IEventBus eventBus) {
-        SPELLS.register(eventBus);
-    }
 }

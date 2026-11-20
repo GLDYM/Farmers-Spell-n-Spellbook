@@ -8,12 +8,8 @@ import net.minecraft.advancements.critereon.DeserializationContext;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.eventbus.api.IEventBus;
 
 public class ModTriggers {
-
-    public static void register(IEventBus eventBus) {
-    }
 
     public static void registerTriggers() {
         CriteriaTriggers.register(BLAZE_SCROLL_TRIGGER);
@@ -24,15 +20,10 @@ public class ModTriggers {
     }
 
     public static final BlazeScrollTrigger BLAZE_SCROLL_TRIGGER = new BlazeScrollTrigger();
-
     public static final ButterHitTrigger BUTTER_HIT_TRIGGER = new ButterHitTrigger();
-
     public static final PhantomLootTrigger PHANTOM_LOOT_TRIGGER = new PhantomLootTrigger();
-
     public static final FoodgeistSatisfiedTrigger FOODGEIST_SATISFIED_TRIGGER = new FoodgeistSatisfiedTrigger();
-
     public static final MikuFufuTrigger MIKU_FUFU_TRIGGER = new MikuFufuTrigger();
-
 
     public static class BlazeScrollTrigger extends SimpleCriterionTrigger<BlazeScrollTrigger.Instance> {
         private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("farmers_spell", "blaze_scroll");
@@ -66,7 +57,6 @@ public class ModTriggers {
         }
     }
 
-
     public static class ButterHitTrigger extends SimpleCriterionTrigger<ButterHitTrigger.Instance> {
         private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("farmers_spell", "butter_hit");
 
@@ -98,7 +88,6 @@ public class ModTriggers {
             }
         }
     }
-
 
     public static class PhantomLootTrigger extends SimpleCriterionTrigger<PhantomLootTrigger.Instance> {
         private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("farmers_spell", "phantom_loot");

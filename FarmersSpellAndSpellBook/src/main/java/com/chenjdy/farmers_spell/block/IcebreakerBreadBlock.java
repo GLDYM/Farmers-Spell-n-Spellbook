@@ -1,6 +1,5 @@
 package com.chenjdy.farmers_spell.block;
 
-import com.chenjdy.farmers_spell.init.ModBlocks;
 import com.chenjdy.farmers_spell.init.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,8 +35,9 @@ public class IcebreakerBreadBlock extends Block {
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 1, 9);
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
-    public IcebreakerBreadBlock(Properties properties) {
-        super(properties);
+    public IcebreakerBreadBlock() {
+        super(Properties.copy(Blocks.CAKE)
+                .noOcclusion());
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(POSITION, 0)
                 .setValue(STAGE, 1)
@@ -141,6 +141,7 @@ public class IcebreakerBreadBlock extends Block {
                 }
 
                 if (stage == 9) {
+                    Block.dropResources(state, level, pos, null, player, player.getMainHandItem());
                     destroyStructure(level, pos, state);
                 } else {
                     int newStage = stage + 1;
@@ -218,17 +219,6 @@ public class IcebreakerBreadBlock extends Block {
     }
 
     @Override
-    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide && state.is(this)) {
-            int stage = state.getValue(STAGE);
-            if (stage == 1) {
-                Block.popResource(level, pos, new ItemStack(ModBlocks.ICEBREAKER_BREAD.get().asItem()));
-            }
-        }
-        super.playerWillDestroy(level, pos, state, player);
-    }
-
-    @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState facingState,
                                    LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
         if (direction == Direction.DOWN && !canSurvive(state, level, currentPos)) {
@@ -241,7 +231,7 @@ public class IcebreakerBreadBlock extends Block {
             boolean partnerHasSupport = false;
             if (partnerState.is(this)) {
                 BlockPos partnerBelow = partnerPos.below();
-                partnerHasSupport = level.getBlockState(partnerBelow).isFaceSturdy(level, partnerBelow, Direction.UP);
+                partnerHasSupport = Block.canSupportRigidBlock(level, partnerBelow);
             }
 
             if (partnerHasSupport) {
@@ -249,10 +239,7 @@ public class IcebreakerBreadBlock extends Block {
             }
 
             if (!level.isClientSide() && level instanceof Level levelEx) {
-                int stage = state.getValue(STAGE);
-                if (stage == 1) {
-                    Block.popResource(levelEx, currentPos, new ItemStack(ModBlocks.ICEBREAKER_BREAD.get().asItem()));
-                }
+                Block.dropResources(state, levelEx, currentPos, null, null, ItemStack.EMPTY);
             }
             return Blocks.AIR.defaultBlockState();
         }
@@ -261,12 +248,7 @@ public class IcebreakerBreadBlock extends Block {
 
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return canSupportRigidBlock(level, pos.below());
-    }
-
-    private boolean canSupportRigidBlock(LevelReader level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        return state.isFaceSturdy(level, pos, Direction.UP);
+        return Block.canSupportRigidBlock(level, pos.below());
     }
 
     @Override

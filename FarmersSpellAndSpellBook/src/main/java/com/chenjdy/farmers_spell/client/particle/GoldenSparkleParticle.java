@@ -24,14 +24,14 @@ public class GoldenSparkleParticle extends TextureSheetParticle {
     }
 
     @Override
-public void tick() {
-    this.xo = this.x;
-    this.yo = this.y;
-    this.zo = this.z;
-    if (this.age++ >= this.lifetime) {
-        this.remove();
-        return;
-    }
+    public void tick() {
+        this.xo = this.x;
+        this.yo = this.y;
+        this.zo = this.z;
+        if (this.age++ >= this.lifetime) {
+            this.remove();
+            return;
+        }
     float progress = (float) this.age / (float) this.lifetime;
 
     float scale = (float) Math.sin(Math.PI * progress);
