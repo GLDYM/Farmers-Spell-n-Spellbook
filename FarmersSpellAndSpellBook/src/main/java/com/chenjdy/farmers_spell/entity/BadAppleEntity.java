@@ -23,10 +23,9 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import com.chenjdy.farmers_spell.network.BadApplePacket;
 
+import java.awt.*;
 import java.util.List;
 import java.util.UUID;
-
-import static java.awt.Color.getHSBColor;
 
 public class BadAppleEntity extends LivingEntity {
     
@@ -157,7 +156,7 @@ public class BadAppleEntity extends LivingEntity {
             double y = this.getY() + 0.5 + (Math.random() - 0.5) * 0.2;
             double z = this.getZ() + (Math.random() - 0.5) * offset;
             
-            float[] rgb = getHSBColor(hue, 1.0f, 1.0f).getRGBColorComponents(null);
+            float[] rgb = Color.getHSBColor(hue, 1.0f, 1.0f).getRGBColorComponents(null);
             level().addParticle(ParticleTypes.ENTITY_EFFECT, x, y, z, rgb[0], rgb[1], rgb[2]);
         }
 
@@ -171,7 +170,7 @@ public class BadAppleEntity extends LivingEntity {
                 double py = this.getY() + 0.5 + Math.sin(clientTick * 0.1 + i) * 0.3;
                 
                 float particleHue = (hue + (float)i / particleCount) % 1.0f;
-                float[] rgb = getHSBColor(particleHue, 1.0f, 1.0f).getRGBColorComponents(null);
+                float[] rgb = Color.getHSBColor(particleHue, 1.0f, 1.0f).getRGBColorComponents(null);
                 level().addParticle(ParticleTypes.ENTITY_EFFECT, px, py, pz, rgb[0], rgb[1], rgb[2]);
             }
         }
@@ -181,7 +180,7 @@ public class BadAppleEntity extends LivingEntity {
             double y = this.getY() + 0.5;
             double z = this.getZ() + (Math.random() - 0.5) * 0.3;
             
-            float[] rgb = getHSBColor(hue + 0.3f, 1.0f, 0.8f).getRGBColorComponents(null);
+            float[] rgb = Color.getHSBColor(hue + 0.3f, 1.0f, 0.8f).getRGBColorComponents(null);
             level().addParticle(ParticleTypes.ENTITY_EFFECT, x, y, z, rgb[0], rgb[1], rgb[2]);
         }
     }

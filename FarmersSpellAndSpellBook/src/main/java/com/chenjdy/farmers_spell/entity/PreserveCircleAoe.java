@@ -1,5 +1,7 @@
 package com.chenjdy.farmers_spell.entity;
 
+import com.chenjdy.farmers_spell.init.ModEffects;
+import com.chenjdy.farmers_spell.init.ModEntities;
 import io.redspace.ironsspellbooks.entity.spells.AoeEntity;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -11,11 +13,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
-
 import java.util.Optional;
-
-import static com.chenjdy.farmers_spell.init.ModEffects.MAGICAL_INGREDIENT;
-import static com.chenjdy.farmers_spell.init.ModEntities.PRESERVE_CIRCLE_AOE;
 
 public class PreserveCircleAoe extends AoeEntity {
     private static final Vector3f ORANGE_COLOR = new Vector3f(1.0f, 0.5f, 0.0f);
@@ -31,7 +29,7 @@ public class PreserveCircleAoe extends AoeEntity {
     }
 
     public PreserveCircleAoe(Level level) {
-        this(PRESERVE_CIRCLE_AOE.get(), level);
+        this(ModEntities.PRESERVE_CIRCLE_AOE.get(), level);
         this.setDeltaMovement(0, 0, 0);
         this.setNoGravity(true);
     }
@@ -64,7 +62,7 @@ public class PreserveCircleAoe extends AoeEntity {
         target.addEffect(slowedEffect);
 
         MobEffectInstance magicIngredientEffect = new MobEffectInstance(
-                MAGICAL_INGREDIENT.get(),
+                ModEffects.MAGICAL_INGREDIENT.get(),
                 1200,
                 Math.max(0, getSpellLevel() - 1),
                 false,

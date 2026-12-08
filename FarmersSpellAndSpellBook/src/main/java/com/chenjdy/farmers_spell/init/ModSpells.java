@@ -14,10 +14,8 @@ public class ModSpells {
     public static final RegistryObject<AbstractSpell> GOODBERRY_SPELL = SPELLS.register("goodberry", GoodberrySpell::new);
     public static final RegistryObject<AbstractSpell> PHANTOM_LOOT_SPELL = SPELLS.register("phantom_loot", PhantomLootSpell::new);
     public static final RegistryObject<AbstractSpell> SEAL_COAT_SPELL = SPELLS.register("seal_coat", SealCoatSpell::new);
-    //public static final RegistryObject<AbstractSpell> BERSERK_CLEAVER_SPELL = SPELLS.register("berserk_cleaver", BerserkCleaverSpell::new);
     public static final RegistryObject<AbstractSpell> BAD_APPLE_SPELL = SPELLS.register("bad_apple", BadAppleSpell::new);
     public static final RegistryObject<AbstractSpell> CHAOS_SLASH_SPELL = SPELLS.register("chaos_slash", ChaosSlashSpell::new);
     public static final RegistryObject<AbstractSpell> PRESERVE_CIRCLE_SPELL = SPELLS.register("preserve_circle", PreserveCircleSpell::new);
     public static final RegistryObject<AbstractSpell> WHITE_CASE_BLOOM_SPELL = SPELLS.register("white_case_bloom", WhiteCaseBloomSpell::new);
-    //public static final RegistryObject<AbstractSpell> PAN_SPELL = SPELLS.register("pan", PanSpell::new);
 }
